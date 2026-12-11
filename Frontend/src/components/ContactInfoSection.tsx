@@ -80,7 +80,11 @@ export const ContactInfoSection: React.FC<ContactInfoProps> = ({ onOpenPrivacy }
       setFormData({ nombre: '', email: '', telefono: '', mensaje: '' });
     } catch (error) {
       console.error('Error al enviar contacto:', error);
-      setSubmitError('No pudimos enviar tu solicitud. Inténtalo nuevamente.');
+      setSubmitError(
+        import.meta.env.DEV && error instanceof Error
+          ? error.message
+          : 'No pudimos enviar tu solicitud. Inténtalo nuevamente.'
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -116,6 +120,7 @@ export const ContactInfoSection: React.FC<ContactInfoProps> = ({ onOpenPrivacy }
                 <input
                   type="text"
                   name="nombre"
+                  autoComplete="name"
                   placeholder="Nombre"
                   value={formData.nombre}
                   onChange={handleChange}
@@ -129,6 +134,7 @@ export const ContactInfoSection: React.FC<ContactInfoProps> = ({ onOpenPrivacy }
                 <input
                   type="email"
                   name="email"
+                  autoComplete="email"
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleChange}
@@ -142,6 +148,7 @@ export const ContactInfoSection: React.FC<ContactInfoProps> = ({ onOpenPrivacy }
                 <input
                   type="tel"
                   name="telefono"
+                  autoComplete="tel"
                   placeholder="Teléfono"
                   value={formData.telefono}
                   onChange={handleChange}

@@ -1,45 +1,52 @@
+import emailjs from '@emailjs/browser';
 import { siteConfig } from '../config/siteConfig';
+import type { LeadPayload } from '../types';
 
-export interface ContactoPayload {
-  nombre: string;
-  email: string;
-  telefono?: string;
+export interface ContactoPayload extends LeadPayload {
   servicio?: string;
-  mensaje: string;
 }
+
+const isPlaceholder = (value?: string): boolean =>
+  !value || value.trim() === '' || value.trim().startsWith('your_');
 
 export const contactoService = {
   async enviarContacto(payload: ContactoPayload): Promise<{ success: boolean; message: string }> {
-    // FormSubmit endpoint: Envía el mensaje directamente a ventas@zwecorporativa.com
-    const destinationEmail = siteConfig.contact.email.primary;
-    const formSubmitUrl = `https://formsubmit.co/ajax/${destinationEmail}`;
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID?.trim();
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID?.trim();
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY?.trim();
 
-    const response = await fetch(formSubmitUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        Nombre: payload.nombre,
-        Email: payload.email,
-        Telefono: payload.telefono || 'No especificado',
-        Servicio: payload.servicio || 'Consulta General',
-        Mensaje: payload.mensaje,
-        _subject: `🚀 Nuevo Lead Web - Aura Corporativa: ${payload.nombre}`,
-        _template: 'table',
-        _captcha: 'false',
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error('Error al enviar el formulario por FormSubmit');
+    if (isPlaceholder(serviceId) || isPlaceholder(templateId) || isPlaceholder(publicKey)) {
+      throw new Error(
+        'Falta configurar EmailJS. Define VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID y VITE_EMAILJS_PUBLIC_KEY en .env.'
+      );
     }
 
-    const data = await response.json();
+    const templateParams: Record<string, string> = {
+      from_name: payload.nombre,
+      from_email: payload.email,
+      reply_to: payload.email,
+      to_email: siteConfig.contact.email.primary,
+      subject: `Nuevo Lead Web - ${siteConfig.company.name}: ${payload.nombre}`,
+      nombre: payload.nombre,
+      email: payload.email,
+      telefono: payload.telefono || 'No especificado',
+      empresa: payload.empresa || 'No especificada',
+      servicio: payload.servicio || 'Consulta General',
+      tipo: payload.tipo || 'contacto',
+      mensaje: payload.mensaje,
+    };
+
+    const response = await emailjs.send(serviceId!, templateId!, templateParams, {
+      publicKey: publicKey!,
+    });
+
+    if (response.status < 200 || response.status >= 300) {
+      throw new Error('Error al enviar el formulario por EmailJS.');
+    }
+
     return {
       success: true,
-      message: data.message || '¡Gracias por contactarnos! Tu solicitud ha sido enviada con éxito.',
+      message: '¡Gracias por contactarnos! Tu solicitud ha sido enviada con éxito.',
     };
   },
 };

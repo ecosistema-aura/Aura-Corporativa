@@ -173,85 +173,81 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
       </section>
 
       {/* =========================================================================
-          3. LÍNEAS DE ESPECIALIDAD (REDISEÑO CONCISO: IMÁGENES PRESERVADAS, 
-             CONTENIDO ESENCIAL RESUMIDO Y BOTONES DIRECTOS HACIA SERVICIOS)
+          3. LÍNEAS DE ESPECIALIDAD (GALERÍA FULL-BLEED ANCHO COMPLETO CON HOVER)
          ========================================================================= */}
-      <section id="lineas-especialidad" className="py-20 lg:py-24 surface-relief-dark text-white border-b border-slate-800">
+      <section id="lineas-especialidad" className="pt-20 lg:pt-24 pb-0 surface-relief-dark text-white border-b border-slate-800 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          {/* Encabezado Principal */}
-          <div className="max-w-3xl mb-12 sm:mb-16 text-center md:text-left mx-auto md:mx-0 reveal-up">
-            <div className="flex items-center justify-center md:justify-start gap-3 mb-3">
+          {/* Encabezado Principal Centrado */}
+          <div className="max-w-3xl mx-auto mb-12 sm:mb-16 text-center reveal-up">
+            <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-0.5 w-10 bg-[#DC2626]" />
               <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-300">
                 Líneas de Especialidad
               </span>
-              <span className="h-0.5 w-10 bg-[#DC2626] md:hidden" />
+              <span className="h-0.5 w-10 bg-[#DC2626]" />
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Servicios Diseñados para Impulsar su <span className="text-[#DC2626]">Rentabilidad</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl font-normal leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
               Modelos operativos ágiles y flexibles para delegar personal y nóminas con absoluta seguridad jurídica.
             </p>
           </div>
 
-          {/* Grid Ejecutivo 2x2: Imágenes preservadas, contenido esencial resumido y botones directos */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-            {coreServices.map((service) => {
-              return (
-                <div
-                  key={service.id}
-                  className="card-relief-dark border border-white/10 flex flex-col reveal-up"
-                >
-                  {/* Contenedor de Imagen con Overlay y Badges */}
-                  <div className="relative h-60 sm:h-72 overflow-hidden bg-slate-950">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover object-center"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#071321] via-transparent to-transparent opacity-90" />
+        </div>
 
-                    {/* Badges superiores: Número y Categoría (bordes rectos) */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                      <span className="px-3 py-1 bg-[#071321]/80 backdrop-blur-md border border-white/15 text-xs font-bold text-white tracking-widest">
-                        {service.number}
-                      </span>
-                      <span className="px-3 py-1 bg-[#DC2626] text-white text-[11px] font-bold tracking-wider uppercase shadow-sm">
-                        {service.category}
-                      </span>
-                    </div>
-                  </div>
+        {/* Galería Edge-to-Edge: 4 imágenes abarcando todo el ancho de la sección debajo del subtítulo */}
+        <div className="w-full border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 reveal-up">
+          {coreServices.map((service) => {
+            return (
+              <div
+                key={service.id}
+                tabIndex={0}
+                className="group relative h-[340px] sm:h-[420px] lg:h-[520px] overflow-hidden bg-[#071321] border-b border-white/10 last:border-b-0 sm:[&:nth-child(n+3)]:border-b-0 sm:odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0 focus:outline-none cursor-pointer"
+              >
+                {/* Imagen Full-Bleed con animación de acercamiento en hover */}
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-110 group-focus-within:scale-110"
+                  loading="lazy"
+                />
 
-                  {/* Contenido Esencial Resumido */}
-                  <div className="p-6 sm:p-8 flex flex-col grow justify-between bg-[#071321]">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-2.5">
-                        {service.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed mb-6">
-                        {service.desc}
-                      </p>
-                    </div>
+                {/* Gradiente inferior por defecto para legibilidad del subtítulo de la imagen */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071321] via-[#071321]/35 to-transparent opacity-85 transition-opacity duration-500 group-hover:opacity-95 group-focus-within:opacity-95" />
 
-                    {/* Botón directo a la sección respectiva en Servicios (bordes rectos) */}
-                    <div className="pt-4 border-t border-white/10">
-                      <Link
-                        to={service.link}
-                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-bold text-sm transition-all shadow-md cursor-pointer"
-                      >
-                        <span>Ver en Servicios</span>
-                        <ArrowRight size={16} />
-                      </Link>
+                {/* Velo oscuro atmosférico al pasar el cursor */}
+                <div className="absolute inset-0 bg-[#071321]/55 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" />
+
+                {/* Barra superior roja animada en hover */}
+                <div className="absolute top-0 inset-x-0 h-1 bg-[#DC2626] origin-left scale-x-0 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100" />
+
+                {/* Contenido inferior: en default solo subtítulo; al hacer hover aparece el botón */}
+                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col justify-end text-left">
+                  <span className="block h-0.5 w-8 bg-[#DC2626] mb-3 transition-all duration-500 ease-out group-hover:w-14 group-focus-within:w-14" />
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
+                    {service.title}
+                  </h3>
+
+                  {/* Contenedor del botón colapsado por defecto y revelado con animación en hover */}
+                  <div className="grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-500 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 group-focus-within:pointer-events-auto">
+                    <div className="overflow-hidden">
+                      <div className="pt-4">
+                        <Link
+                          to={service.link}
+                          className="inline-flex items-center gap-2 px-5 py-3 bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white text-xs sm:text-sm font-bold uppercase tracking-wider transition-all shadow-lg shadow-black/40 cursor-pointer"
+                        >
+                          <span>Ver Servicio</span>
+                          <ArrowRight size={15} />
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
+              </div>
+            );
+          })}
         </div>
       </section>
 
