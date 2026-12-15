@@ -9,15 +9,12 @@ import {
   TrendingUp,
   HeartHandshake,
   CheckCircle2,
-  XCircle,
-  Search,
-  FileCheck,
-  UserCheck,
-  Activity
+  XCircle
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 import logoAura from '../assets/logo_aura.jpg';
+import logoAuraMini from '../assets/logo_aura_mini.jpg';
 import porqueSupervision from '../assets/porque_supervision.jpg';
 
 export const NosotrosPage: React.FC = () => {
@@ -192,25 +189,21 @@ export const NosotrosPage: React.FC = () => {
   const methodologySteps = [
     {
       step: '01',
-      icon: Search,
       title: 'Diagnóstico Operativo & Legal',
       desc: 'Evaluamos la estructura de sus puestos, perfiles requeridos, nivel de riesgo y marco normativo aplicable para estructurar el servicio formal.'
     },
     {
       step: '02',
-      icon: FileCheck,
       title: 'Validación & Contratación',
       desc: 'Filtros rigurosos de antecedentes policiales, pruebas de competencias laborales y formalización contractual registrada ante el MTPE.'
     },
     {
       step: '03',
-      icon: UserCheck,
       title: 'Despliegue e Inducción',
       desc: 'Entrega de EPPs certificados, inducción en seguridad y salud en el trabajo (SST) e incorporación coordinada y presencial al puesto.'
     },
     {
       step: '04',
-      icon: Activity,
       title: 'Supervisión Continua & KPI',
       desc: 'Control diario de asistencia, entrega puntual de boletas de pago, seguimiento en terreno y reportes mensuales de productividad.'
     }
@@ -243,126 +236,127 @@ export const NosotrosPage: React.FC = () => {
   return (
     <main className="grow font-sans bg-white text-slate-800 selection:bg-red-500 selection:text-white">
       {/* =========================================================================
-          1. HERO INSTITUCIONAL (ANIMACIÓN CINEMÁTICA CON EL LOGO COMO FOCUS PURO)
+          1. HERO INSTITUCIONAL (ESTRUCTURA ARQUITECTÓNICA SOBRIA CON LOGO PROTAGONISTA)
          ========================================================================= */}
-      <section className="relative py-14 sm:py-20 lg:py-28 bg-gradient-to-br from-[#06101D] via-[#0B192C] to-[#1A0910] text-white border-b border-slate-800/80 overflow-hidden flex items-center">
-        {/* Halos de luz y gradientes vivos de fondo */}
-        <div className="absolute -top-20 left-1/3 w-[600px] h-[350px] bg-red-600/20 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-0 right-10 w-[450px] h-[300px] bg-blue-600/20 rounded-full blur-[110px] pointer-events-none" />
-        <div className="absolute -bottom-20 -left-10 w-[400px] h-[300px] bg-red-600/15 rounded-full blur-[100px] pointer-events-none" />
-        
-        {/* Micro-malla geométrica de profundidad */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+      <section className="relative py-14 sm:py-20 lg:py-24 bg-[#081322] text-white border-b border-slate-800/80 overflow-hidden">
+        {/* Retícula arquitectónica sutil de fondo */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:36px_36px] pointer-events-none"
+        />
+
+        {/* Cápsulas geométricas sobrias en la esquina superior izquierda */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:block absolute -top-12 left-6 lg:left-14 pointer-events-none select-none"
+        >
+          <div className="flex items-start gap-4">
+            <div className="w-28 h-24 rounded-b-full bg-[#0F2038]/90 border border-white/5" />
+            <div className="w-24 h-36 rounded-b-full bg-[#132846]/80 border border-white/5" />
+          </div>
+          <div className="mt-4 relative flex items-center">
+            <div className="w-64 h-16 rounded-full bg-[#0E1E35]/90 border border-white/5" />
+            <span className="h-[2px] w-28 bg-[#DC2626] -ml-14 rounded-full" />
+          </div>
+        </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          {/* Fila Principal en 2 Columnas (Texto + Logo en Paralelo) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10 sm:mb-14 text-center lg:text-left">
-            
-            {/* Columna Izquierda: Información Institucional (Entrada Suave) */}
-            <div 
-              className={`lg:col-span-7 transition-all duration-700 ease-out ${
-                isIntroSettled
-                  ? 'opacity-100 translate-x-0 scale-100'
-                  : 'opacity-0 -translate-x-4 sm:-translate-x-8 scale-95 pointer-events-none'
+          {/* Bloque Principal en 2 Columnas: Texto Corporativo + Panel Vertical con Logo Protagonista */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12 sm:mb-14">
+            {/* Columna Izquierda: Tipografía Institucional y CTAs */}
+            <div
+              className={`lg:col-span-7 lg:pt-14 text-center lg:text-left transition-all duration-500 ease-out ${
+                isIntroSettled ? 'opacity-100 translate-y-0' : 'opacity-95 translate-y-1'
               }`}
             >
-              <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
-                <span className="h-0.5 w-10 bg-[#DC2626]" />
-                <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-400">
-                  Nosotros • Grupo Aura
-                </span>
-                <span className="h-0.5 w-10 bg-[#DC2626] lg:hidden" />
-              </div>
-
-              {/* Título de Gran Impacto con Degradado */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-black text-white tracking-tight leading-[1.12]">
-                Conectamos el talento idóneo con las{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-red-400 to-rose-300">
-                  empresas del Perú
-                </span>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.12] max-w-2xl mx-auto lg:mx-0">
+                Conectamos el talento idóneo con las empresas del Perú
               </h1>
 
-              {/* Párrafo corporativo formal */}
-              <p className="mt-5 text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-2xl mx-auto lg:mx-0">
-                En <strong className="text-white font-bold">Aura Corporativa</strong> brindamos soluciones integrales de tercerización operativa, intermediación laboral y administración de planillas con estricto blindaje legal y excelencia continua en todo el territorio nacional.
+              <p className="mt-5 text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal max-w-xl mx-auto lg:mx-0">
+                En <strong className="text-white font-semibold">Aura Corporativa</strong> brindamos soluciones integrales de tercerización operativa, intermediación laboral y administración de planillas con estricto blindaje legal en todo el territorio nacional.
               </p>
 
-              {/* Acciones principales */}
-              <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+              {/* Acciones en formato píldora sobrio */}
+              <div className="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
                 <Link
                   to="/servicios"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#DC2626] hover:bg-red-700 active:scale-95 text-white font-bold text-base rounded-md transition-all shadow-lg shadow-red-900/40 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#DC2626] hover:bg-red-700 active:scale-[0.98] text-white font-semibold text-sm sm:text-base rounded-full transition-all shadow-lg shadow-red-950/50 cursor-pointer"
                 >
-                  <span>Conoce Nuestras Soluciones</span>
-                  <ArrowRight size={18} />
+                  <span>Conocer Soluciones</span>
+                  <ArrowRight size={17} />
                 </Link>
                 <Link
                   to="/contacto"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-transparent hover:bg-white hover:text-slate-900 text-white font-semibold text-base rounded-md transition-all border border-slate-600 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-transparent hover:bg-white/10 text-white font-semibold text-sm sm:text-base rounded-full transition-all border border-slate-500/75 hover:border-white/70 cursor-pointer"
                 >
                   <span>Contáctanos</span>
                 </Link>
               </div>
             </div>
 
-            {/* Columna Derecha: Tarjeta de Pedestal donde el LOGO es el FOCUS PURO (sin texto abajo) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 sm:mt-0">
-              <div 
-                className={`relative group w-full max-w-[280px] sm:max-w-sm lg:max-w-md transition-all duration-800 cubic-bezier(0.16, 1, 0.3, 1) transform ${
-                  isIntroSettled
-                    ? 'lg:translate-x-0 scale-100'
-                    : 'lg:-translate-x-[calc(65%+1.5rem)] scale-110 sm:scale-120 shadow-[0_0_90px_rgba(220,38,38,0.6)]'
-                }`}
+            {/* Columna Derecha: Panel Vertical Claro con Corte Diagonal y Logo Protagonista */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div
+                className="relative w-full max-w-[380px] sm:max-w-[430px] lg:max-w-none min-h-[340px] sm:min-h-[410px] lg:min-h-[450px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_28px_65px_rgba(0,0,0,0.55)] border border-white/15 flex items-center justify-center p-8 sm:p-10"
+                style={{
+                  background:
+                    'linear-gradient(108deg, #EDF2F8 0%, #EDF2F8 49%, #FFFFFF 49.3%, #FFFFFF 100%)',
+                }}
               >
-                {/* Halo de luz roja interactiva con brillo vibrante */}
-                <div className="absolute -inset-2.5 sm:-inset-3 bg-gradient-to-r from-red-600 via-rose-500 to-red-600 rounded-3xl blur-md opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Tarjeta de pedestal blanca limpia para el logo oficial con contraste nítido y protagonismo total */}
-                <div className="relative overflow-hidden bg-white p-8 sm:p-12 lg:p-14 rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.6)] border-2 border-red-500/80 group-hover:border-red-500 transition-colors flex items-center justify-center">
-                  <img 
-                    src={logoAura} 
-                    alt="Aura Corporativa" 
-                    className="h-16 sm:h-22 lg:h-28 w-auto object-contain mx-auto select-none drop-shadow-md"
+                {/* Franja carmesí superior con marco geométrico fino tipo editorial */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-10 sm:top-12 right-0 w-[82%] pointer-events-none"
+                >
+                  <div className="relative h-7 sm:h-9 bg-[#DC2626]" />
+                  <div className="absolute -inset-x-4 top-2.5 h-8 sm:h-10 border border-[#0B192C]/80 border-r-0 pointer-events-none" />
+                </div>
+
+                {/* Arco geométrico sutil en la esquina inferior derecha */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-14 -right-14 w-36 h-36 rounded-full border border-[#0B192C]/45 pointer-events-none"
+                />
+
+                {/* Logo Oficial Aura Corporativa como protagonista absoluto */}
+                <div className="relative z-10 w-full flex items-center justify-center pt-6 mix-blend-multiply">
+                  <img
+                    src={logoAura}
+                    alt="Aura Corporativa"
+                    className="h-16 sm:h-20 xl:h-24 w-auto object-contain select-none"
                   />
                 </div>
               </div>
             </div>
-
           </div>
 
-          {/* Metrics Strip en Cajas de Alto Contraste con Acento Rojo (Entrada con delay) */}
-          <div 
-            className={`grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 max-w-7xl mx-auto transition-all duration-700 delay-150 ease-out ${
-              isIntroSettled
-                ? 'opacity-100 translate-y-0'
-                : 'opacity-0 translate-y-6 pointer-events-none'
-            }`}
-          >
-            <div className="bg-gradient-to-b from-[#0E2238] to-[#081526] p-4 sm:p-5 rounded-xl sm:rounded-2xl border-t-2 border-t-[#DC2626] border-x border-b border-slate-800 shadow-lg text-center group hover:border-t-red-400 transition-all">
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#DC2626]">100%</div>
+          {/* Barra de Respaldo Operativo (sobria, bordes uniformes) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 max-w-7xl mx-auto">
+            <div className="bg-[#0C1B30]/90 p-4 sm:p-5 rounded-xl border border-white/10 hover:border-red-500/40 transition-colors text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#DC2626]">100%</div>
               <div className="text-xs sm:text-sm font-bold text-white mt-1 leading-tight">Cumplimiento Legal</div>
               <div className="text-[11px] text-slate-400 mt-0.5">Sunafil & Sunat</div>
             </div>
 
-            <div className="bg-gradient-to-b from-[#0E2238] to-[#081526] p-4 sm:p-5 rounded-xl sm:rounded-2xl border-t-2 border-t-[#DC2626] border-x border-b border-slate-800 shadow-lg text-center group hover:border-t-red-400 transition-all">
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white group-hover:text-[#DC2626] transition-colors">Nacional</div>
+            <div className="bg-[#0C1B30]/90 p-4 sm:p-5 rounded-xl border border-white/10 hover:border-red-500/40 transition-colors text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-white">Nacional</div>
               <div className="text-xs sm:text-sm font-bold text-white mt-1 leading-tight">Cobertura en Perú</div>
               <div className="text-[11px] text-slate-400 mt-0.5">Costa, Sierra y Selva</div>
             </div>
 
-            <div className="bg-gradient-to-b from-[#0E2238] to-[#081526] p-4 sm:p-5 rounded-xl sm:rounded-2xl border-t-2 border-t-[#DC2626] border-x border-b border-slate-800 shadow-lg text-center group hover:border-t-red-400 transition-all">
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#DC2626]">24/7</div>
+            <div className="bg-[#0C1B30]/90 p-4 sm:p-5 rounded-xl border border-white/10 hover:border-red-500/40 transition-colors text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-[#DC2626]">24/7</div>
               <div className="text-xs sm:text-sm font-bold text-white mt-1 leading-tight">Soporte Operativo</div>
               <div className="text-[11px] text-slate-400 mt-0.5">Atención continua</div>
             </div>
 
-            <div className="bg-gradient-to-b from-[#0E2238] to-[#081526] p-4 sm:p-5 rounded-xl sm:rounded-2xl border-t-2 border-t-[#DC2626] border-x border-b border-slate-800 shadow-lg text-center group hover:border-t-red-400 transition-all">
-              <div className="text-2xl sm:text-3xl lg:text-4xl font-black text-white group-hover:text-[#DC2626] transition-colors">100%</div>
+            <div className="bg-[#0C1B30]/90 p-4 sm:p-5 rounded-xl border border-white/10 hover:border-red-500/40 transition-colors text-center">
+              <div className="text-2xl sm:text-3xl font-extrabold text-white">100%</div>
               <div className="text-xs sm:text-sm font-bold text-white mt-1 leading-tight">Cero Contingencias</div>
               <div className="text-[11px] text-slate-400 mt-0.5">Tranquilidad B2B</div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -553,53 +547,112 @@ export const NosotrosPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          4. METODOLOGÍA EN 4 FASES (INTERCALADO: FONDO BLANCO)
+          4. METODOLOGÍA OPERATIVA EN 4 FASES (FONDO EMBLEMÁTICO FAVICON AURA)
          ========================================================================= */}
-      <section className="py-20 lg:py-28 surface-relief-light border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 reveal-up">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <span className="h-0.5 w-10 bg-[#DC2626]" />
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-500">
-                Metodología Operativa
-              </span>
-              <span className="h-0.5 w-10 bg-[#DC2626]" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              ¿Cómo Blindamos su <span className="text-[#DC2626]">Operación</span>?
-            </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal">
-              Un proceso riguroso, formal y transparente diseñado para garantizar continuidad laboral sin contingencias legales.
-            </p>
+      <section className="relative overflow-hidden py-14 lg:py-20 bg-gradient-to-r from-[#2D040B] via-[#590710] to-[#071321] text-white border-b border-slate-800">
+        {/* Textura de fondo y respaldo móvil del isotipo favicon */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+        >
+          {/* En móvil/tablet (< lg) el logo se muestra centrado de fondo */}
+          <div className="lg:hidden absolute inset-0 flex items-center justify-center">
+            <img
+              src={logoAuraMini}
+              alt=""
+              className="w-[420px] sm:w-[500px] max-w-none aspect-square object-contain opacity-80"
+              style={{
+                maskImage:
+                  'radial-gradient(circle closest-side at center, rgba(0,0,0,1) 46%, rgba(0,0,0,0.68) 70%, transparent 98%)',
+                WebkitMaskImage:
+                  'radial-gradient(circle closest-side at center, rgba(0,0,0,1) 46%, rgba(0,0,0,0.68) 70%, transparent 98%)',
+              }}
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 reveal-stagger">
-            {methodologySteps.map((step, idx) => {
-              const StepIcon = step.icon;
-              return (
-                <div
-                  key={idx}
-                  className="card-relief-light p-8 rounded-xl border border-slate-200/90 hover:border-slate-300 transition-all duration-300 flex flex-col justify-between reveal-up text-left"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-lg bg-red-600/10 text-[#DC2626] flex items-center justify-center font-bold">
-                        <StepIcon size={24} />
-                      </div>
-                      <span className="text-3xl font-black text-slate-300">
-                        {step.step}
-                      </span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2.5">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                      {step.desc}
-                    </p>
-                  </div>
+          {/* Micro-retícula sutil y transición limpia hacia el lado derecho */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff06_1px,transparent_1px),linear-gradient(to_bottom,#ffffff06_1px,transparent_1px)] bg-[size:36px_36px]" />
+          <div className="hidden lg:block absolute inset-y-0 right-0 w-[60%] bg-gradient-to-l from-[#071321]/95 via-[#071321]/65 to-transparent" />
+          <div className="lg:hidden absolute inset-0 bg-[#071321]/30" />
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#071321]/45 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#071321]/55 to-transparent" />
+        </div>
+
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 xl:gap-24 items-center">
+            {/* Columna Izquierda: Logo favicon de Aura centrado y bien separado del contenido derecho */}
+            <div className="hidden lg:flex lg:col-span-5 items-center justify-center lg:pr-4 select-none pointer-events-none">
+              <img
+                src={logoAuraMini}
+                alt="Aura Corporativa"
+                className="w-[390px] xl:w-[460px] max-w-full aspect-square object-contain opacity-95"
+                style={{
+                  maskImage:
+                    'radial-gradient(circle closest-side at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0.68) 72%, transparent 98%)',
+                  WebkitMaskImage:
+                    'radial-gradient(circle closest-side at center, rgba(0,0,0,1) 48%, rgba(0,0,0,0.68) 72%, transparent 98%)',
+                }}
+              />
+            </div>
+
+            {/* Columna Derecha: Encabezado + Flujo Secuencial Compacto de 4 Fases */}
+            <div className="lg:col-span-7 lg:pl-4">
+              {/* Encabezado reubicado arriba del flujo de 4 fases */}
+              <div className="mb-5 reveal-up text-left">
+                <div className="flex items-center gap-3 mb-2.5">
+                  <span className="h-0.5 w-8 bg-[#DC2626]" />
+                  <span className="text-xs font-semibold tracking-wider uppercase text-red-400">
+                    Metodología Operativa
+                  </span>
                 </div>
-              );
-            })}
+
+                <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold text-white tracking-tight leading-[1.12]">
+                  ¿Cómo Blindamos su <span className="text-red-400">Operación</span>?
+                </h2>
+
+                <p className="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed font-normal max-w-xl">
+                  Un proceso riguroso, formal y transparente diseñado para garantizar continuidad laboral sin contingencias legales.
+                </p>
+              </div>
+
+              {/* Flujo Secuencial Conectado de 4 Fases (compacto) */}
+              <div className="relative reveal-stagger">
+                {/* Línea conectora vertical */}
+                <div
+                  aria-hidden="true"
+                  className="absolute left-4 sm:left-4.5 top-5 bottom-5 w-px bg-gradient-to-b from-red-500/90 via-white/30 to-red-500/40"
+                />
+
+                <div className="space-y-3">
+                  {methodologySteps.map((step) => (
+                    <div
+                      key={step.step}
+                      className="relative pl-11 sm:pl-12 reveal-up"
+                    >
+                      {/* Nodo numerado sobre la línea de flujo */}
+                      <div className="absolute left-0 top-3.5 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center font-black text-xs tabular-nums border bg-[#DC2626] text-white border-red-400/75 shadow-md shadow-red-950/50">
+                        {step.step}
+                      </div>
+
+                      {/* Tarjeta de fase estática sin iconos internos */}
+                      <div className="rounded-xl px-4 py-3.5 sm:px-5 sm:py-4 border border-white/15 bg-[#071321]/85 backdrop-blur-md text-left">
+                        <span className="block text-[10px] font-bold uppercase tracking-wider mb-0.5 text-red-400">
+                          Fase {step.step}
+                        </span>
+
+                        <h3 className="text-sm sm:text-base font-bold text-white leading-snug mb-0.5">
+                          {step.title}
+                        </h3>
+
+                        <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed font-normal">
+                          {step.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

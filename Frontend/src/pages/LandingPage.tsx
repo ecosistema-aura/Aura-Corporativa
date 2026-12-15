@@ -4,10 +4,6 @@ import { Hero } from '../components/Hero';
 import { FaqSection } from '../components/FaqSection';
 import { 
   ArrowRight,
-  Building2,
-  Truck,
-  ShoppingBag,
-  Sparkles,
   Phone
 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -17,6 +13,7 @@ import intermediacionFormal from '../assets/intermediacion_formal.jpg';
 import cardBlogNoticias from '../assets/card_blog_noticias.jpg';
 import cardEquipoNosotros from '../assets/card_equipo_nosotros.jpg';
 import bannerCorporativo from '../assets/banner_corporativo.jpg';
+import logisticaDistribucion from '../assets/logistica_distribucion.jpg';
 
 interface LandingPageProps {
   onOpenPrivacy?: () => void;
@@ -60,34 +57,6 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
       desc: 'Gestión documentaria rigurosa, archivo de contratos y control de procesos para optimizar los tiempos de su empresa.',
       image: intermediacionFormal,
       link: '/servicios#soporte-administrativo'
-    }
-  ];
-
-  // 2. Sectores Atendidos
-  const sectors = [
-    {
-      icon: Truck,
-      title: 'Logística & Distribución',
-      desc: 'Cuadrillas especializadas para centros de distribución, cross-docking y almacenes con control continuo de turnos.',
-      roles: ['Estibadores y Picking', 'Montacarguistas', 'Inventariadores', 'Auxiliares de Despacho']
-    },
-    {
-      icon: ShoppingBag,
-      title: 'Retail & Comercio',
-      desc: 'Personal ágil para piso de venta, reposición acelerada y atención directa durante campañas y picos de demanda.',
-      roles: ['Cajeros y Facturación', 'Reponedores en Sala', 'Mercaderistas', 'Prevención de Pérdidas']
-    },
-    {
-      icon: Building2,
-      title: 'Soporte Corporativo',
-      desc: 'Talento administrativo para recepción, digitación, archivo y soporte en sedes corporativas con filtros rigurosos.',
-      roles: ['Recepcionistas', 'Digitadores Masivos', 'Asistentes de Oficina', 'Gestores de Archivo']
-    },
-    {
-      icon: Sparkles,
-      title: 'Servicios Generales',
-      desc: 'Cuadrillas para limpieza industrial de sedes, mantenimiento locativo y soporte auxiliar operativo continuo.',
-      roles: ['Operarios de Limpieza', 'Mantenimiento Básico', 'Auxiliares de Planta', 'Conserjería']
     }
   ];
 
@@ -252,15 +221,15 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
       </section>
 
       {/* =========================================================================
-          4. SECTORES PRODUCTIVOS ATENDIDOS (CARDS HORIZONTALES AMPLIOS)
+          4. IMPACTO POR INDUSTRIA (BENTO GRID EJECUTIVO ASIMÉTRICO)
          ========================================================================= */}
       <section className="py-20 lg:py-24 surface-relief-light border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14 reveal-up">
             <div className="flex items-center justify-center gap-3 mb-3">
               <span className="h-0.5 w-10 bg-[#DC2626]" />
               <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-500">
-                Experiencia Sectorial
+                Impacto por Industria
               </span>
               <span className="h-0.5 w-10 bg-[#DC2626]" />
             </div>
@@ -268,57 +237,114 @@ export const LandingPage: React.FC<LandingPageProps> = () => {
               Sectores que Confían en Nuestro <span className="text-[#DC2626]">Respaldo</span>
             </h2>
             <p className="mt-3 text-base text-slate-600 max-w-2xl mx-auto font-normal">
-              Adaptamos los perfiles de puesto, protocolos y supervisión a los requerimientos específicos de cada actividad económica.
+              Equipos operativos y administrativos bajo gestión integral, cumplimiento normativo y cobertura inmediata.
             </p>
           </div>
 
-          <div className="flex flex-col gap-5">
-            {sectors.map((sec, i) => {
-              const SecIcon = sec.icon;
-              return (
-                <div
-                  key={i}
-                  className="w-full p-6 sm:p-8 card-relief-light border border-slate-200/90 border-l-4 border-l-[#DC2626] flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-left reveal-up"
-                >
-                  {/* Bloque Izquierdo: Ícono + Título + Descripción */}
-                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 lg:gap-6 flex-1">
-                    <div className="w-14 h-14 bg-white border border-slate-200 text-[#071321] flex items-center justify-center shrink-0 shadow-xs">
-                      <SecIcon size={26} className="text-[#DC2626]" />
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2.5 mb-1">
-                        <span className="text-xs font-black tracking-widest text-[#DC2626]">
-                          0{i + 1}
-                        </span>
-                        <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
-                          {sec.title}
-                        </h3>
-                      </div>
-                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl">
-                        {sec.desc}
-                      </p>
-                    </div>
-                  </div>
+          {/* Bento Grid Asimétrico */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
+            {/* Bloque Izquierdo Destacado (Logística & Centros de Distribución) */}
+            <div className="lg:col-span-5 relative overflow-hidden bg-[#071321] border border-slate-800 shadow-xl min-h-[380px] lg:min-h-[450px] p-7 sm:p-9 flex flex-col justify-between text-left reveal-up">
+              <img
+                src={logisticaDistribucion}
+                alt="Logística y Centros de Distribución"
+                className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#071321]/95 via-[#071321]/35 to-[#071321]/55" />
 
-                  {/* Bloque Derecho: Perfiles Operativos */}
-                  <div className="lg:w-96 shrink-0 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-slate-200">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                      Perfiles Clave
+              {/* Métrica Principal */}
+              <div className="relative z-10 drop-shadow-md">
+                <div className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">
+                  <span className="text-[#DC2626]">24–</span>
+                  <span className="text-white">48h</span>
+                </div>
+                <p className="mt-2 text-xs sm:text-sm font-medium text-slate-200">
+                  Tiempo de respuesta estándar
+                </p>
+              </div>
+
+              {/* Contenido Sectorial + Etiquetas */}
+              <div className="relative z-10 mt-10">
+                <span className="block h-0.5 w-10 bg-[#DC2626] mb-3.5" />
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug mb-2.5">
+                  Logística &amp; Centros de Distribución
+                </h3>
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal mb-5">
+                  Continuidad de turnos operativos, cuadrillas especializadas y cumplimiento SCTR al 100%.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {['Picking', 'Estiba', 'Montacargas', 'Inventarios'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1 text-xs font-semibold text-white bg-white/10 border border-white/25"
+                    >
+                      {tag}
                     </span>
-                    <div className="flex flex-wrap gap-2">
-                      {sec.roles.map((role, rIdx) => (
-                        <span
-                          key={rIdx}
-                          className="px-2.5 py-1 text-xs font-medium bg-white text-slate-700 border border-slate-200"
-                        >
-                          {role}
-                        </span>
-                      ))}
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Columna Derecha Bento (1 Tarjeta Ancha + 2 Inferiores) */}
+            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+              {/* Tarjeta Superior Ancha: Retail & Consumo Masivo */}
+              <div className="md:col-span-2 card-relief-light border border-slate-200/90 border-t-4 border-t-[#DC2626] p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-left reveal-up">
+                <div className="max-w-lg">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-2">
+                    Retail &amp; Consumo Masivo
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
+                    Control efectivo de alta rotación, reposición en sala y cobertura puntual en temporadas de alta demanda.
+                  </p>
+                </div>
+
+                <div className="shrink-0 pt-4 sm:pt-0 sm:pl-6 border-t sm:border-t-0 sm:border-l border-slate-200 flex sm:flex-col items-center sm:items-end justify-center text-left sm:text-right">
+                  <div>
+                    <div className="text-3xl sm:text-4xl font-extrabold text-[#DC2626] tracking-tight leading-none">
+                      100%
+                    </div>
+                    <div className="text-xs font-bold text-slate-800 uppercase tracking-wider mt-1.5">
+                      Cobertura
                     </div>
                   </div>
                 </div>
-              );
-            })}
+              </div>
+
+              {/* Tarjeta Inferior Izquierda: Soporte Corporativo & BPO */}
+              <div className="card-relief-light border border-slate-200/90 p-7 flex flex-col justify-between gap-6 text-left reveal-up">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Soporte Corporativo &amp; BPO
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                    Personal administrativo calificado, recepción y back-office validado con filtros rigurosos.
+                  </p>
+                </div>
+                <div>
+                  <span className="inline-block px-3.5 py-1.5 bg-[#071321] text-white text-xs font-bold tracking-wide">
+                    Blindaje Sunafil
+                  </span>
+                </div>
+              </div>
+
+              {/* Tarjeta Inferior Derecha: Servicios Generales & Planta */}
+              <div className="card-relief-light border border-slate-200/90 p-7 flex flex-col justify-between gap-6 text-left reveal-up">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Servicios Generales &amp; Planta
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                    Higiene industrial, limpieza técnica y cuadrillas auxiliares de operación continua en sede.
+                  </p>
+                </div>
+                <div>
+                  <span className="inline-block px-3.5 py-1.5 bg-[#DC2626] text-white text-xs font-bold tracking-wide">
+                    Supervisión Continua
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
