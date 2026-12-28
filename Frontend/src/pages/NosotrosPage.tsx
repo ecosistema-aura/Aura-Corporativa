@@ -212,22 +212,18 @@ export const NosotrosPage: React.FC = () => {
   // Nuestros Valores Corporativos
   const tawaValues = [
     {
-      number: '01',
       title: 'Pasión por la Excelencia',
       desc: 'Sentimos entusiasmo por lo que logramos y ayudamos a lograr a nuestros clientes. Aprendemos y mejoramos continuamente con la meta de liderar cada servicio que brindamos.'
     },
     {
-      number: '02',
       title: 'Rigurosidad y Detalle',
       desc: 'Prestamos completa atención a las particularidades de cada contrato, planilla y operación. Somos responsables con cada detalle buscando eficiencia y calidad en los resultados.'
     },
     {
-      number: '03',
       title: 'Integridad y Transparencia',
       desc: 'Asumimos completamente nuestras responsabilidades y nos hacemos cargo de las consecuencias de nuestras acciones con honestidad y ética absoluta ante nuestros socios.'
     },
     {
-      number: '04',
       title: 'Flexibilidad e Innovación',
       desc: 'Somos receptivos a nuevos retos y nos adaptamos ágilmente a los cambios de mercado, circunstancias imprevistas y necesidades específicas de cada operación en terreno.'
     }
@@ -658,49 +654,41 @@ export const NosotrosPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          5. NUESTROS VALORES (INTERCALADO: FONDO AZUL OSCURO #071321)
+          5. NUESTROS VALORES (MANIFIESTO EDITORIAL EN FILAS, SIN CARDS)
          ========================================================================= */}
-      <section className="py-20 lg:py-28 surface-relief-dark text-white border-b border-slate-800">
+      <section className="py-20 lg:py-28 bg-[#071321] text-white border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center mb-16 reveal-up">
-            <div className="flex items-center justify-center gap-3 mb-3">
-              <span className="h-0.5 w-10 bg-[#DC2626]" />
-              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-slate-300">
+          <div className="mb-12 lg:mb-14 text-left reveal-up">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="h-0.5 w-8 bg-[#DC2626]" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-semibold tracking-wider uppercase text-red-400">
                 Cultura & Principios
               </span>
-              <span className="h-0.5 w-10 bg-[#DC2626]" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
               Nuestros <span className="text-[#DC2626]">Valores</span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto font-normal">
-              Principios que guían nuestra conducta diaria, nuestro compromiso con el colaborador y nuestras relaciones con cada cliente.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 reveal-stagger">
-            {tawaValues.map((val, idx) => (
+          <div className="border-t border-white/15 divide-y divide-white/15 border-b reveal-stagger">
+            {tawaValues.map((val) => (
               <div
-                key={idx}
-                className="p-8 rounded-xl card-relief-dark border border-white/10 hover:border-white/25 transition-all text-left flex flex-col justify-between"
+                key={val.title}
+                className="py-7 sm:py-9 lg:py-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-start md:items-center text-left reveal-up"
               >
-                <div>
-                  <div className="text-3xl font-black text-[#DC2626] mb-4">
-                    {val.number}
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2.5">
+                <div className="md:col-span-5 flex items-center gap-3.5">
+                  <span className="h-[2px] w-4 bg-[#DC2626] shrink-0" aria-hidden="true" />
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
                     {val.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                    {val.desc}
-                  </p>
                 </div>
+                <p className="md:col-span-7 text-sm sm:text-base text-slate-300 leading-relaxed font-normal max-w-[65ch]">
+                  {val.desc}
+                </p>
               </div>
             ))}
           </div>
-
         </div>
       </section>
 
